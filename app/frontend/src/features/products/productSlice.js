@@ -1,0 +1,28 @@
+import { createSlice } from '@reduxjs/toolkit';
+import { products } from '../../data/products';
+
+const initialState = {
+  items: products,
+  categoryFilter: 'All Products',
+  sortOrder: 'default', // price-asc, price-desc, rating-desc, name-asc
+  searchQuery: '',
+};
+
+const productSlice = createSlice({
+  name: 'products',
+  initialState,
+  reducers: {
+    setCategoryFilter: (state, action) => {
+      state.categoryFilter = action.payload;
+    },
+    setSortOrder: (state, action) => {
+      state.sortOrder = action.payload;
+    },
+    setSearchQuery: (state, action) => {
+      state.searchQuery = action.payload;
+    },
+  },
+});
+
+export const { setCategoryFilter, setSortOrder, setSearchQuery } = productSlice.actions;
+export default productSlice.reducer;
